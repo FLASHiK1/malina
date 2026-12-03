@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Студия маникюра «Малина» | Мастер Настя</title>
+    <meta name="description" content="Идеальный маникюр в студии «Малина» от мастера Насти. 100% стерильность по СанПиН, носка от 4 недель, уют и кофе. Онлайн-калькулятор и запись.">
+
+    <!-- Google Fonts: Cormorant Garamond & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Supabase JS v2 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFF9FA',
+                        blush: '#FAF4F6',
+                        cherry: '#4A0E23',
+                        charcoal: '#24181C',
+                        malina: {
+                            50: '#FFF1F4',
+                            100: '#FFE0E8',
+                            200: '#FFC2D1',
+                            300: '#F894AE',
+                            400: '#E11D48',
+                            500: '#C81D4E',
+                            600: '#A6143E',
+                            700: '#820E30',
+                            800: '#4A0E23',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 14px 40px -12px rgba(200, 29, 78, 0.16)',
+                        'card': '0 8px 30px rgba(74, 14, 35, 0.05)',
+                        'glow': '0 8px 28px rgba(225, 29, 72, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFF9FA;
+            color: #24181C;
+            overflow-x: hidden;
+        }
+
+        .berry-splash-1 {
+            background: radial-gradient(circle at 30% 30%, rgba(225, 29, 72, 0.13) 0%, rgba(255, 194, 209, 0.18) 45%, rgba(255, 249, 250, 0) 72%);
+        }
+        .berry-splash-2 {
+            background: radial-gradient(circle at 70% 65%, rgba(200, 29, 78, 0.12) 0%, rgba(255, 194, 209, 0.15) 40%, rgba(255, 249, 250, 0) 70%);
+        }
+
+        .glass {
+            background: rgba(255, 249, 250, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, opacity 0.35s ease;
+            opacity: 0;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 320px;
+            opacity: 1;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FFF9FA; }
+        ::-webkit-scrollbar-thumb { background: #F894AE; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C81D4E; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-malina-500 selection:text-white">
+
+    <!-- ==================== 1. ШАПКА ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass border-b border-malina-200/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Логотип -->
+                <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-malina-400 to-malina-600 flex items-center justify-center shadow-soft group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <circle cx="12" cy="10.5" r="2.2" fill="currentColor"/>
+                            <circle cx="9.2" cy="13.2" r="1.9" fill="currentColor"/>
+                            <circle cx="14.8" cy="13.2" r="1.9" fill="currentColor"/>
+                            <circle cx="12" cy="16" r="1.9" fill="currentColor"/>
+                            <path d="M12 4.5c1 1.5 2.5 2 4 2-1.5 1-2.8 1-4 0-1.2 1-2.5 1-4 0 1.5 0 3-.5 4-2z" fill="currentColor" fill-opacity="0.35"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-cherry leading-none">Малина</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-malina-500 font-semibold mt-0.5">Студия маникюра</span>
+                    </div>
+                </a>
+
+                <!-- Навигация (Десктоп) -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-charcoal/80">
+                    <a href="#portfolio" class="hover:text-malina-500 transition-colors py-2">Портфолио</a>
+                    <a href="#pricing" class="hover:text-malina-500 transition-colors py-2">Прайс</a>
+                    <a href="#calculator" class="hover:text-malina-500 transition-colors py-2">Калькулятор</a>
+                    <a href="#about" class="hover:text-malina-500 transition-colors py-2">О мастере</a>
+                    <a href="#reviews" class="hover:text-malina-500 transition-colors py-2">Отзывы</a>
+                    <a href="#faq" class="hover:text-malina-500 transition-colors py-2">FAQ</a>
+                </nav>
+
+                <!-- Кнопка записи и бургер -->
+                <div class="flex items-center gap-3">
+                    <a href="#calculator" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-malina-500 to-malina-400 text-white text-sm font-semibold shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition-all">
+                        <span>Записаться</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Меню" class="lg:hidden p-2.5 rounded-xl text-cherry hover:bg-malina-100 transition-colors">
+                        <svg id="burger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Мобильное меню -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream/95 backdrop-blur-lg border-b border-malina-200/60 px-4 pt-2 pb-6 space-y-1 shadow-lg">
+            <a href="#portfolio" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-malina-50 hover:text-malina-500">Портфолио</a>
+            <a href="#pricing" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-malina-50 hover:text-malina-500">Прайс-лист</a>
+            <a href="#calculator" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-malina-50 hover:text-malina-500">Калькулятор и запись</a>
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-malina-50 hover:text-malina-500">О мастере</a>
+            <a href="#reviews" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-malina-50 hover:text-malina-500">Отзывы</a>
+            <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-malina-50 hover:text-malina-500">FAQ</a>
+            <div class="pt-2">
+                <a href="#calculator" class="mobile-link block w-full text-center py-3.5 rounded-xl bg-gradient-to-r from-malina-500 to-malina-400 text-white font-semibold shadow-soft">Записаться</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO-БЛОК ==================== -->
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden">
+        <div class="absolute -top-24 -left-24 w-96 h-96 sm:w-[560px] sm:h-[560px] rounded-full berry-splash-1 pointer-events-none"></div>
+        <div class="absolute top-1/4 -right-28 w-80 h-80 sm:w-[520px] sm:h-[520px] rounded-full berry-splash-2 pointer-events-none"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left reveal active">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-malina-200/80 shadow-sm mb-5">
+                        <span class="w-2 h-2 rounded-full bg-malina-400 animate-pulse"></span>
+                        <span class="text-xs font-semibold text-malina-600 tracking-wide">Студия маникюра «Малина» • Мастер Настя</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-cherry leading-[1.08] tracking-tight mb-5">
+                        Идеальный маникюр, в который <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-malina-500 to-malina-400">влюбляешься</span> с первого взгляда
+                    </h1>
+
+                    <p id="hero-subtitle-display" class="text-sm sm:text-base text-charcoal/75 leading-relaxed mb-7 max-w-xl mx-auto lg:mx-0">
+                        Бережная обработка без пропилов и порезов, идеальный блик и стойкость от 4 недель. Саратов / Энгельс — уютная студия, где заботятся о каждой детали.
+                    </p>
+
+                    <!-- Кнопки действия -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mb-9">
+                        <a id="hero-wa-btn" href="https://wa.me/79018200038" target="_blank" rel="noopener" class="w-full sm:w-auto px-7 py-4 rounded-full bg-gradient-to-r from-malina-500 to-malina-400 text-white font-semibold text-sm shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition-all text-center">
+                            Записаться в WhatsApp
+                        </a>
+                        <a id="hero-tg-btn" href="https://t.me/+79018200038" target="_blank" rel="noopener" class="w-full sm:w-auto px-6 py-4 rounded-full bg-cherry text-white font-semibold text-sm hover:bg-malina-700 transition-all text-center">
+                            Telegram
+                        </a>
+                        <a href="#calculator" class="w-full sm:w-auto px-6 py-4 rounded-full bg-white text-cherry font-semibold text-sm border border-malina-200 hover:border-malina-400 hover:bg-malina-50 transition-all text-center">
+                            Рассчитать стоимость
+                        </a>
+                    </div>
+
+                    <!-- 3 преимущества -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto lg:mx-0">
+                        <div class="bg-white/90 rounded-2xl p-3.5 border border-malina-100 shadow-card flex items-center gap-3 text-left">
+                            <div class="w-9 h-9 rounded-xl bg-malina-100 text-malina-500 flex items-center justify-center shrink-0 font-bold text-sm">✓</div>
+                            <span class="text-xs font-semibold text-charcoal leading-tight">Стерильность 100% по СанПиН</span>
+                        </div>
+                        <div class="bg-white/90 rounded-2xl p-3.5 border border-malina-100 shadow-card flex items-center gap-3 text-left">
+                            <div class="w-9 h-9 rounded-xl bg-malina-100 text-malina-500 flex items-center justify-center shrink-0 font-bold text-sm">4+</div>
+                            <span class="text-xs font-semibold text-charcoal leading-tight">Носка покрытия от 4 недель</span>
+                        </div>
+                        <div class="bg-white/90 rounded-2xl p-3.5 border border-malina-100 shadow-card flex items-center gap-3 text-left">
+                            <div class="w-9 h-9 rounded-xl bg-malina-100 text-malina-500 flex items-center justify-center shrink-0 text-base">☕</div>
+                            <span class="text-xs font-semibold text-charcoal leading-tight">Уют, кофе и любимые сериалы</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая карточка -->
+                <div class="lg:col-span-5 relative reveal active">
+                    <div class="relative mx-auto max-w-md">
+                        <div class="rounded-[2.25rem] overflow-hidden shadow-soft border-4 border-white bg-gradient-to-br from-malina-100 to-malina-200 aspect-[4/5] relative">
+                            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=85"
+                                 alt="Маникюр в студии Малина"
+                                 class="w-full h-full object-cover"
+                                 onerror="this.style.display='none'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-cherry/60 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-5 left-5 right-5 glass rounded-2xl p-4 border border-white/60">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-serif text-xl font-bold text-cherry leading-none">Студия «Малина»</p>
+                                        <p id="hero-address-badge" class="text-xs text-charcoal/75 mt-1">Саратов / Энгельс</p>
+                                    </div>
+                                    <div class="bg-malina-500 text-white text-xs font-bold px-3 py-1.5 rounded-full">★ 5.0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. ПОРТФОЛИО РАБОТ ==================== -->
+    <section id="portfolio" class="py-16 sm:py-24 bg-blush">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 reveal">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.22em] text-malina-500 font-semibold">Портфолио</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cherry mt-1.5">Наши работы</h2>
+                    <p class="text-sm text-charcoal/65 mt-1.5">Нажмите на фото, чтобы рассмотреть детали и выбрать этот дизайн</p>
+                </div>
+                <!-- Фильтры -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterPortfolio('Все')" data-cat="Все" class="port-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-malina-500 text-white shadow-soft transition-all">Все</button>
+                    <button onclick="filterPortfolio('Нюд')" data-cat="Нюд" class="port-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal border border-malina-200 hover:bg-malina-50 transition-all">Нюд</button>
+                    <button onclick="filterPortfolio('Френч')" data-cat="Френч" class="port-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal border border-malina-200 hover:bg-malina-50 transition-all">Френч</button>
+                    <button onclick="filterPortfolio('Дизайн')" data-cat="Дизайн" class="port-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal border border-malina-200 hover:bg-malina-50 transition-all">Дизайн</button>
+                    <button onclick="filterPortfolio('Наращивание')" data-cat="Наращивание" class="port-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal border border-malina-200 hover:bg-malina-50 transition-all">Наращивание</button>
+                </div>
+            </div>
+
+            <!-- Сетка портфолио -->
+            <div id="portfolio-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 reveal">
+                <!-- Динамически заполняется из JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. СТЕРИЛЬНОСТЬ И АТМОСФЕРА ==================== -->
+    <section id="sterility" class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-xs uppercase tracking-[0.22em] text-malina-500 font-semibold">Безопасность по СанПиН</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cherry mt-1.5">Стерильность и комфорт</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="reveal bg-white rounded-3xl p-7 border border-malina-100 shadow-card relative overflow-hidden">
+                    <span class="font-serif text-6xl font-bold text-malina-100 absolute top-3 right-5 select-none">01</span>
+                    <div class="w-11 h-11 rounded-2xl bg-malina-100 text-malina-500 flex items-center justify-center font-bold mb-4">🧪</div>
+                    <h3 class="font-serif text-2xl font-bold text-cherry mb-2">Дезинфекция</h3>
+                    <p class="text-xs sm:text-sm text-charcoal/70 leading-relaxed">Погружение инструментов в сертифицированный дезраствор сразу после каждой процедуры.</p>
+                </div>
+                <div class="reveal bg-white rounded-3xl p-7 border border-malina-100 shadow-card relative overflow-hidden">
+                    <span class="font-serif text-6xl font-bold text-malina-100 absolute top-3 right-5 select-none">02</span>
+                    <div class="w-11 h-11 rounded-2xl bg-malina-100 text-malina-500 flex items-center justify-center font-bold mb-4">🫧</div>
+                    <h3 class="font-serif text-2xl font-bold text-cherry mb-2">ПСО (очистка)</h3>
+                    <p class="text-xs sm:text-sm text-charcoal/70 leading-relaxed">Предстерилизационная очистка в ультразвуковой мойке, промывка под проточной водой и просушка.</p>
+                </div>
+                <div class="reveal bg-white rounded-3xl p-7 border border-malina-100 shadow-card relative overflow-hidden">
+                    <span class="font-serif text-6xl font-bold text-malina-100 absolute top-3 right-5 select-none">03</span>
+                    <div class="w-11 h-11 rounded-2xl bg-malina-100 text-malina-500 flex items-center justify-center font-bold mb-4">🔥</div>
+                    <h3 class="font-serif text-2xl font-bold text-cherry mb-2">Сухожар + крафт-пакет</h3>
+                    <p class="text-xs sm:text-sm text-charcoal/70 leading-relaxed">Стерилизация при 180°C в крафт-пакете с индикатором. Пакет вскрывается строго при вас.</p>
+                </div>
+            </div>
+
+            <!-- Карточка об атмосфере -->
+            <div class="reveal rounded-3xl bg-gradient-to-r from-malina-500 to-malina-400 text-white p-6 sm:p-8 shadow-soft flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center text-2xl shrink-0">☕</div>
+                    <div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">Атмосфера отдыха без спешки</h3>
+                        <p class="text-xs sm:text-sm text-malina-100 mt-1">Ароматный кофе, вкусный чай, любимые фильмы и одноразовые расходники для каждой гостьи.</p>
+                    </div>
+                </div>
+                <a href="#calculator" class="px-6 py-3 rounded-full bg-white text-malina-600 font-semibold text-sm hover:bg-malina-50 transition-colors shrink-0">
+                    Выбрать время
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. О МАСТЕРЕ НАСТЕ ==================== -->
+    <section id="about" class="py-16 sm:py-24 bg-blush">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white rounded-[2.25rem] p-6 sm:p-10 border border-malina-100 shadow-card reveal">
+                <div class="lg:col-span-5">
+                    <div class="rounded-3xl overflow-hidden aspect-square bg-gradient-to-br from-malina-100 to-malina-200 shadow-soft">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=85"
+                             alt="Мастер маникюра Настя"
+                             class="w-full h-full object-cover"
+                             onerror="this.style.display='none'">
+                    </div>
+                </div>
+                <div class="lg:col-span-7">
+                    <span class="text-xs uppercase tracking-[0.22em] text-malina-500 font-semibold">Знакомство</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cherry mt-1.5 mb-4">О мастере Насте</h2>
+                    <p class="text-sm sm:text-base text-charcoal/75 leading-relaxed mb-5">
+                        Привет! Я Настя, мастер и основательница студии «Малина». Моя главная цель — чтобы вы уходили не только с красивыми ногтями, но и с прекрасным настроением.
+                    </p>
+                    <ul class="space-y-3 text-sm text-charcoal/85 mb-6">
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-malina-100 text-malina-500 flex items-center justify-center text-xs font-bold mt-0.5 shrink-0">✓</span>
+                            <span><strong>Аккуратный маникюр без пропилов и порезов</strong> — бережно работаю даже с самой тонкой кутикулой.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-malina-100 text-malina-500 flex items-center justify-center text-xs font-bold mt-0.5 shrink-0">✓</span>
+                            <span><strong>Тонкое и крепкое покрытие</strong> — выстраиваю правильную архитектуру, чтобы ногти носились 4+ недели.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-malina-100 text-malina-500 flex items-center justify-center text-xs font-bold mt-0.5 shrink-0">✓</span>
+                            <span><strong>Палитра 200+ оттенков</strong> — от нежнейших молочных нюдов до сочных ягодных и трендовых дизайнов.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. ПРАЙС-ЛИСТ ==================== -->
+    <section id="pricing" class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-xs uppercase tracking-[0.22em] text-malina-500 font-semibold">Услуги и цены</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cherry mt-1.5">Прайс-лист</h2>
+                <p class="text-sm text-charcoal/65 mt-2">Нажмите «Выбрать» рядом с нужной услугой, чтобы добавить её в калькулятор визита</p>
+            </div>
+
+            <div id="price-list-container" class="grid grid-cols-1 lg:grid-cols-3 gap-6 reveal">
+                <!-- Динамически заполняется из JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР ВИЗИТА ==================== -->
+    <section id="calculator" class="py-16 sm:py-24 bg-blush">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-xs uppercase tracking-[0.22em] text-malina-500 font-semibold">Онлайн-расчёт</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cherry mt-1.5">Калькулятор и запись</h2>
+                <p class="text-sm text-charcoal/65 mt-2">Отметьте услуги, и заявка сформируется автоматически</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Чекбоксы услуг -->
+                <div class="lg:col-span-7 reveal">
+                    <div id="calculator-list" class="space-y-3">
+                        <!-- Динамически заполняется из JS -->
+                    </div>
+                </div>
+
+                <!-- Форма записи -->
+                <div class="lg:col-span-5 reveal lg:sticky lg:top-24">
+                    <div class="bg-white rounded-[2rem] p-6 sm:p-7 border border-malina-200/80 shadow-soft">
+                        <div class="flex items-center justify-between pb-4 mb-4 border-b border-malina-100">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-charcoal/50 font-semibold">Итоговая сумма</p>
+                                <p id="calc-total-price" class="font-serif text-3xl sm:text-4xl font-bold text-malina-500 mt-0.5">0 ₽</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-[11px] uppercase tracking-wider text-charcoal/50 font-semibold">Примерное время</p>
+                                <p id="calc-total-time" class="text-base sm:text-lg font-bold text-cherry mt-1">0 мин</p>
+                            </div>
+                        </div>
+
+                        <div id="calc-selected-summary" class="mb-4 text-xs text-charcoal/70 space-y-1 min-h-[32px]">
+                            <p class="italic text-charcoal/45">Выберите услуги слева или в прайс-листе</p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label for="book-name" class="block text-xs font-semibold text-charcoal/70 mb-1">Ваше имя *</label>
+                                <input type="text" id="book-name" placeholder="Например, Анна" class="w-full px-4 py-3 rounded-xl bg-blush border border-malina-200/70 focus:border-malina-500 focus:bg-white outline-none text-sm">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label for="book-date" class="block text-xs font-semibold text-charcoal/70 mb-1">Желаемая дата</label>
+                                    <input type="date" id="book-date" class="w-full px-3 py-3 rounded-xl bg-blush border border-malina-200/70 focus:border-malina-500 focus:bg-white outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label for="book-time" class="block text-xs font-semibold text-charcoal/70 mb-1">Время</label>
+                                    <input type="time" id="book-time" class="w-full px-3 py-3 rounded-xl bg-blush border border-malina-200/70 focus:border-malina-500 focus:bg-white outline-none text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="book-comment" class="block text-xs font-semibold text-charcoal/70 mb-1">Комментарий / дизайн</label>
+                                <textarea id="book-comment" rows="2" placeholder="Пожелания по цвету или дизайну..." class="w-full px-4 py-2.5 rounded-xl bg-blush border border-malina-200/70 focus:border-malina-500 focus:bg-white outline-none text-sm resize-none"></textarea>
+                            </div>
+
+                            <div class="pt-1 space-y-2">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" onclick="sendBooking('whatsapp')" class="py-3.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-white font-semibold text-xs sm:text-sm transition-all shadow-sm">
+                                        Отправить в WhatsApp
+                                    </button>
+                                    <button type="button" onclick="sendBooking('telegram')" class="py-3.5 px-3 rounded-xl bg-[#229ED9] hover:bg-[#1b89be] text-white font-semibold text-xs sm:text-sm transition-all shadow-sm">
+                                        Отправить в Telegram
+                                    </button>
+                                </div>
+                                <button type="button" onclick="copyBookingText()" class="w-full py-3 px-4 rounded-xl bg-malina-50 hover:bg-malina-100 text-malina-700 border border-malina-200 font-semibold text-xs sm:text-sm transition-all">
+                                    📋 Скопировать текст заявки (для Viber / VK)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. ОТЗЫВЫ И FAQ ==================== -->
+    <section id="reviews" class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-xs uppercase tracking-[0.22em] text-malina-500 font-semibold">Отзывы</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cherry mt-1.5">Что говорят клиентки</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="reveal bg-white rounded-3xl p-6 border border-malina-100 shadow-card flex flex-col justify-between">
+                    <div>
+                        <div class="text-amber-400 text-sm mb-3 tracking-widest">★★★★★</div>
+                        <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed mb-4">«Хожу к Насте больше года! Ногти держатся 4 недели без сколов, кутикула всегда идеально чистая и без единого пореза.»</p>
+                    </div>
+                    <div class="pt-3 border-t border-malina-50 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-malina-100 text-malina-600 font-serif font-bold flex items-center justify-center">Е</div>
+                        <div>
+                            <p class="text-xs font-bold text-cherry">Екатерина</p>
+                            <p class="text-[11px] text-charcoal/50">Маникюр + укрепление</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal bg-white rounded-3xl p-6 border border-malina-100 shadow-card flex flex-col justify-between">
+                    <div>
+                        <div class="text-amber-400 text-sm mb-3 tracking-widest">★★★★★</div>
+                        <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed mb-4">«Очень ценю стерильность: крафт-пакет вскрыли при мне, всё чистое. Малиновый глянец получился просто роскошным!»</p>
+                    </div>
+                    <div class="pt-3 border-t border-malina-50 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-malina-100 text-malina-600 font-serif font-bold flex items-center justify-center">А</div>
+                        <div>
+                            <p class="text-xs font-bold text-cherry">Анна</p>
+                            <p class="text-[11px] text-charcoal/50">Покрытие гель-лак</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal bg-white rounded-3xl p-6 border border-malina-100 shadow-card flex flex-col justify-between">
+                    <div>
+                        <div class="text-amber-400 text-sm mb-3 tracking-widest">★★★★★</div>
+                        <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed mb-4">«Уютная атмосфера, вкусный кофе и идеальный тонкий френч! Время пролетело незаметно, обязательно вернусь.»</p>
+                    </div>
+                    <div class="pt-3 border-t border-malina-50 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-malina-100 text-malina-600 font-serif font-bold flex items-center justify-center">М</div>
+                        <div>
+                            <p class="text-xs font-bold text-cherry">Мария</p>
+                            <p class="text-[11px] text-charcoal/50">Френч и дизайн</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal bg-white rounded-3xl p-6 border border-malina-100 shadow-card flex flex-col justify-between">
+                    <div>
+                        <div class="text-amber-400 text-sm mb-3 tracking-widest">★★★★★</div>
+                        <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed mb-4">«Настя спасла мои тонкие ногти! Подобрала правильное укрепление гелем, теперь спокойно отращиваю длину.»</p>
+                    </div>
+                    <div class="pt-3 border-t border-malina-50 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-malina-100 text-malina-600 font-serif font-bold flex items-center justify-center">О</div>
+                        <div>
+                            <p class="text-xs font-bold text-cherry">Ольга</p>
+                            <p class="text-[11px] text-charcoal/50">Укрепление гелем</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-16 sm:py-24 bg-blush">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <span class="text-xs uppercase tracking-[0.22em] text-malina-500 font-semibold">FAQ</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cherry mt-1.5">Частые вопросы</h2>
+            </div>
+
+            <div class="space-y-3 reveal">
+                <div class="faq-item bg-white rounded-2xl border border-malina-100 shadow-card overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-cherry hover:text-malina-500 transition-colors">
+                        <span>Сколько длится процедура?</span>
+                        <span class="faq-icon text-malina-500 text-2xl leading-none transition-transform duration-300">+</span>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="pb-5 text-xs sm:text-sm text-charcoal/70 leading-relaxed">В среднем маникюр с укреплением и покрытием занимает 1,5–2 часа. Наращивание или сложный дизайн — около 2,5 часов.</p>
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl border border-malina-100 shadow-card overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-cherry hover:text-malina-500 transition-colors">
+                        <span>Есть ли гарантия на покрытие?</span>
+                        <span class="faq-icon text-malina-500 text-2xl leading-none transition-transform duration-300">+</span>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="pb-5 text-xs sm:text-sm text-charcoal/70 leading-relaxed">Да, гарантия 7 дней. Если за это время появится скол или отслойка, я бесплатно и быстро всё исправлю.</p>
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl border border-malina-100 shadow-card overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-cherry hover:text-malina-500 transition-colors">
+                        <span>Нужно ли снимать старое покрытие заранее?</span>
+                        <span class="faq-icon text-malina-500 text-2xl leading-none transition-transform duration-300">+</span>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="pb-5 text-xs sm:text-sm text-charcoal/70 leading-relaxed">Нет, самостоятельное снятие может повредить ногтевую пластину. Я бережно сниму старое покрытие аппаратом перед процедурой.</p>
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl border border-malina-100 shadow-card overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-cherry hover:text-malina-500 transition-colors">
+                        <span>Можно ли прийти со своим референсом дизайна?</span>
+                        <span class="faq-icon text-malina-500 text-2xl leading-none transition-transform duration-300">+</span>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="pb-5 text-xs sm:text-sm text-charcoal/70 leading-relaxed">Конечно! Присылайте фото заранее в WhatsApp или Telegram, либо мы вместе подберём идеальный оттенок и дизайн на месте.</p>
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl border border-malina-100 shadow-card overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-cherry hover:text-malina-500 transition-colors">
+                        <span>Как подготовиться к визиту?</span>
+                        <span class="faq-icon text-malina-500 text-2xl leading-none transition-transform duration-300">+</span>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="pb-5 text-xs sm:text-sm text-charcoal/70 leading-relaxed">Просто приходите в хорошем настроении! Не используйте жирный крем для рук за 2–3 часа до процедуры, чтобы сцепление материала было максимальным.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. ФУТЕР И КОНТАКТЫ ==================== -->
+    <footer id="contacts" class="py-16 bg-cherry text-white relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-malina-500/20 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pb-10 border-b border-white/10">
+                <div class="lg:col-span-6 text-center lg:text-left">
+                    <span class="text-xs uppercase tracking-[0.22em] text-malina-300 font-semibold">Контакты студии</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 mb-3">Жду вас в «Малине»</h2>
+                    <p id="footer-address" class="text-sm text-white/80 mb-1">Саратов / Энгельс</p>
+                    <p id="footer-schedule" class="text-xs sm:text-sm text-white/60 mb-5">Ежедневно 09:00 – 21:00 по предварительной записи</p>
+                    <a id="footer-phone-link" href="tel:+79018200038" class="inline-block font-serif text-3xl sm:text-5xl font-bold text-white hover:text-malina-300 transition-colors">
+                        8 901 820 00 38
+                    </a>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <a id="footer-wa" href="https://wa.me/79018200038" target="_blank" rel="noopener" class="flex items-center justify-between px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-[#25D366] transition-all font-semibold text-sm">
+                            <span>WhatsApp</span><span>→</span>
+                        </a>
+                        <a id="footer-tg" href="https://t.me/+79018200038" target="_blank" rel="noopener" class="flex items-center justify-between px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-[#229ED9] transition-all font-semibold text-sm">
+                            <span>Telegram</span><span>→</span>
+                        </a>
+                        <a id="footer-viber" href="viber://chat?number=%2B79018200038" class="flex items-center justify-between px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-[#7360F2] transition-all font-semibold text-sm">
+                            <span>Viber</span><span>→</span>
+                        </a>
+                        <a id="footer-vk" href="https://vk.com/malinastydiya" target="_blank" rel="noopener" class="flex items-center justify-between px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-[#0077FF] transition-all font-semibold text-sm">
+                            <span id="footer-vk-label">vk.com/malinastydiya</span><span>→</span>
+                        </a>
+                        <a id="footer-ig" href="https://instagram.com/master_nastya_64" target="_blank" rel="noopener" class="sm:col-span-2 flex items-center justify-between px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-gradient-to-r hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] transition-all font-semibold text-sm">
+                            <span id="footer-ig-label">Instagram*: @master_nastya_64</span><span>→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+                <div class="text-center sm:text-left">
+                    <p>© <span id="current-year"></span> Студия маникюра «Малина» • Мастер Настя</p>
+                    <p class="text-[10px] mt-1">*Instagram принадлежит компании Meta, признанной экстремистской организацией на территории РФ.</p>
+                </div>
+                <!-- Неприметная кнопка входа для мастера -->
+                <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-white/60 hover:text-white transition-all text-xs">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    <span>Вход для мастера</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== ЛАЙТБОКС ПОРТФОЛИО ==================== -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-cherry/90 backdrop-blur-md p-4">
+        <button onclick="closeLightbox()" aria-label="Закрыть" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-xl flex items-center justify-center">✕</button>
+        <button onclick="navigateLightbox(-1)" aria-label="Назад" class="absolute left-2 sm:left-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl flex items-center justify-center">‹</button>
+        <button onclick="navigateLightbox(1)" aria-label="Вперёд" class="absolute right-2 sm:right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl flex items-center justify-center">›</button>
+
+        <div class="max-w-lg w-full bg-white rounded-3xl overflow-hidden shadow-2xl">
+            <div class="aspect-square bg-malina-100 relative">
+                <img id="lb-img" src="" alt="" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span id="lb-cat" class="text-[11px] uppercase tracking-widest font-bold text-malina-500"></span>
+                    <h3 id="lb-title" class="font-serif text-2xl font-bold text-cherry leading-tight mt-0.5"></h3>
+                    <p id="lb-price" class="text-xs font-semibold text-charcoal/70 mt-1"></p>
+                </div>
+                <button type="button" onclick="chooseDesignFromLightbox()" class="px-5 py-3 rounded-full bg-gradient-to-r from-malina-500 to-malina-400 text-white text-xs sm:text-sm font-semibold shadow-soft hover:shadow-glow transition-all shrink-0">
+                    Хочу такой же дизайн
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ВСТРОЕННАЯ АДМИН-ПАНЕЛЬ ДЛЯ МАСТЕРА ==================== -->
+    <div id="admin-modal" class="fixed inset-0 z-[60] hidden bg-cherry/80 backdrop-blur-md overflow-y-auto">
+        <div class="min-h-screen flex items-center justify-center p-2 sm:p-6">
+            <div class="w-full max-w-4xl bg-cream rounded-3xl shadow-2xl border border-malina-200 overflow-hidden my-4">
+
+                <!-- Шапка админки -->
+                <div class="bg-cherry text-white px-5 py-4 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xl">🔐</span>
+                        <div>
+                            <h2 class="font-serif text-xl sm:text-2xl font-bold leading-none">Панель мастера «Малина»</h2>
+                            <div id="admin-mode-badge" class="mt-1 inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full">
+                                <!-- Индикатор режима -->
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">✕</button>
+                </div>
+
+                <!-- Экран авторизации -->
+                <div id="admin-login-view" class="p-6 sm:p-10 max-w-md mx-auto">
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cherry text-center mb-2">Вход в управление</h3>
+                    <p id="admin-login-desc" class="text-xs sm:text-sm text-charcoal/65 text-center mb-6"></p>
+
+                    <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="space-y-4">
+                        <div id="admin-email-group" class="hidden">
+                            <label class="block text-xs font-semibold text-charcoal/70 mb-1">Email (Supabase Auth)</label>
+                            <input type="email" id="admin-email-input" placeholder="master@example.com" class="w-full px-4 py-3 rounded-xl bg-white border border-malina-200 focus:border-malina-500 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-charcoal/70 mb-1">Пароль</label>
+                            <input type="password" id="admin-pass-input" required placeholder="Введите пароль" class="w-full px-4 py-3 rounded-xl bg-white border border-malina-200 focus:border-malina-500 outline-none text-sm">
+                        </div>
+                        <button type="submit" id="admin-login-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-malina-500 to-malina-400 text-white font-semibold text-sm shadow-soft hover:shadow-glow transition-all">
+                            Войти
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Основной интерфейс админки -->
+                <div id="admin-dashboard-view" class="hidden">
+                    <!-- Вкладки -->
+                    <div class="bg-white border-b border-malina-100 px-4 py-3 flex flex-wrap gap-2">
+                        <button type="button" onclick="switchAdminTab('portfolio')" data-atab="portfolio" class="atab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-malina-500 text-white transition-all">📸 Фото работ</button>
+                        <button type="button" onclick="switchAdminTab('services')" data-atab="services" class="atab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-blush text-charcoal hover:bg-malina-100 transition-all">💰 Прайс-лист</button>
+                        <button type="button" onclick="switchAdminTab('settings')" data-atab="settings" class="atab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-blush text-charcoal hover:bg-malina-100 transition-all">⚙️ Настройки</button>
+                    </div>
+
+                    <div class="p-4 sm:p-6 max-h-[72vh] overflow-y-auto">
+                        <!-- ВКЛАДКА 1: ФОТО РАБОТ -->
+                        <div id="atab-portfolio" class="space-y-6">
+                            <form onsubmit="addPortfolioWork(event)" class="bg-white p-4 sm:p-5 rounded-2xl border border-malina-200/80 shadow-sm space-y-3">
+                                <h4 class="font-bold text-sm text-cherry">Добавить новую работу</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-charcoal/70 mb-1">Фото с телефона / ПК *</label>
+                                        <input type="file" id="new-work-file" accept="image/*" required class="w-full text-xs file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-malina-100 file:text-malina-700 hover:file:bg-malina-200">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-charcoal/70 mb-1">Название работы *</label>
+                                        <input type="text" id="new-work-title" required placeholder="Например, Нежный молочный нюд" class="w-full px-3.5 py-2.5 rounded-xl bg-blush border border-malina-200 text-sm outline-none focus:border-malina-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-charcoal/70 mb-1">Категория</label>
+                                        <select id="new-work-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-blush border border-malina-200 text-sm outline-none focus:border-malina-500">
+                                            <option value="Нюд">Нюд</option>
+                                            <option value="Френч">Френч</option>
+                                            <option value="Дизайн">Дизайн</option>
+                                            <option value="Наращивание">Наращивание</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-charcoal/70 mb-1">Ориентировочная цена</label>
+                                        <input type="text" id="new-work-price" placeholder="1 500 ₽" value="1 500 ₽" class="w-full px-3.5 py-2.5 rounded-xl bg-blush border border-malina-200 text-sm outline-none focus:border-malina-500">
+                                    </div>
+                                </div>
+                                <button type="submit" id="btn-add-work" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-malina-500 hover:bg-malina-600 text-white font-semibold text-sm transition-all">
+                                    + Загрузить и добавить работу
+                                </button>
+                            </form>
+
+                            <div id="admin-portfolio-list" class="space-y-3">
+                                <!-- Список работ -->
+                            </div>
+                        </div>
+
+                        <!-- ВКЛАДКА 2: ПРАЙС-ЛИСТ -->
+                        <div id="atab-services" class="hidden space-y-6">
+                            <form onsubmit="addNewService(event)" class="bg-white p-4 sm:p-5 rounded-2xl border border-malina-200/80 shadow-sm space-y-3">
+                                <h4 class="font-bold text-sm text-cherry">Добавить новую услугу</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-[11px] font-semibold text-charcoal/70 mb-1">Название услуги *</label>
+                                        <input type="text" id="new-srv-name" required placeholder="Например, Маникюр + гель-лак" class="w-full px-3.5 py-2.5 rounded-xl bg-blush border border-malina-200 text-sm outline-none focus:border-malina-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-charcoal/70 mb-1">Категория</label>
+                                        <select id="new-srv-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-blush border border-malina-200 text-sm outline-none focus:border-malina-500">
+                                            <option value="Маникюр и покрытие">Маникюр и покрытие</option>
+                                            <option value="Наращивание и укрепление">Наращивание и укрепление</option>
+                                            <option value="Дизайн и дополнительно">Дизайн и дополнительно</option>
+                                        </select>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <label class="block text-[11px] font-semibold text-charcoal/70 mb-1">Цена (₽) *</label>
+                                            <input type="number" id="new-srv-price" required min="0" placeholder="1500" class="w-full px-3 py-2.5 rounded-xl bg-blush border border-malina-200 text-sm outline-none focus:border-malina-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-semibold text-charcoal/70 mb-1">Время (мин) *</label>
+                                            <input type="number" id="new-srv-dur" required min="5" placeholder="90" value="60" class="w-full px-3 py-2.5 rounded-xl bg-blush border border-malina-200 text-sm outline-none focus:border-malina-500">
+                                        </div>
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-[11px] font-semibold text-charcoal/70 mb-1">Краткое описание (необязательно)</label>
+                                        <input type="text" id="new-srv-desc" placeholder="Что входит в услугу..." class="w-full px-3.5 py-2.5 rounded-xl bg-blush border border-malina-200 text-sm outline-none focus:border-malina-500">
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-malina-500 hover:bg-malina-600 text-white font-semibold text-sm transition-all">
+                                    + Добавить услугу
+                                </button>
+                            </form>
+
+                            <div id="admin-services-list" class="space-y-3">
+                                <!-- Список услуг -->
+                            </div>
+                        </div>
+
+                        <!-- ВКЛАДКА 3: НАСТРОЙКИ СТУДИИ -->
+                        <div id="atab-settings" class="hidden space-y-5">
+                            <form onsubmit="saveSiteSettings(event)" class="bg-white p-4 sm:p-6 rounded-2xl border border-malina-200/80 shadow-sm space-y-4">
+                                <h4 class="font-bold text-sm text-cherry">Контакты и тексты студии</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-charcoal/70 mb-1">Телефон</label>
+                                        <input type="text" id="set-phone" class="w-full px-3.5 py-2.5 rounded-xl bg-blush border border-malina-200 text-sm outline-none focus:border-malina-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-charcoal/70 mb-1">Город / Адрес</label>
+                                        <input type="text" id="set-address" class="w-full px-3.5 py-2.5 rounded-xl bg-blush border border-malina-200 text-sm outline-none focus:border-malina-500">
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-[11px] font-semibold text-charcoal/70 mb-1">График работы</label>
+                                        <input type="text" id="set-schedule" class="w-full px-3.5 py-2.5 rounded-xl bg-blush border border-malina-200 text-sm outline-none focus:border-malina-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-charcoal/70 mb-1">Instagram (ник без @)</label>
+                                        <input type="text" id="set-instagram" class="w-full px-3.5 py-2.5 rounded-xl bg-blush border border-malina-200 text-sm outline-none focus:border-malina-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-charcoal/70 mb-1">ВКонтакте (ссылка или id)</label>
+                                        <input type="text" id="set-vk" class="w-full px-3.5 py-2.5 rounded-xl bg-blush border border-malina-200 text-sm outline-none focus:border-malina-500">
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-[11px] font-semibold text-charcoal/70 mb-1">Подзаголовок на главном экране</label>
+                                        <textarea id="set-hero-subtitle" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-blush border border-malina-200 text-sm outline-none focus:border-malina-500 resize-none"></textarea>
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-malina-500 hover:bg-malina-600 text-white font-semibold text-sm transition-all">
+                                    Сохранить настройки
+                                </button>
+                            </form>
+
+                            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+                                <button type="button" id="btn-reset-demo" onclick="resetDemoData()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs transition-all">
+                                    ↺ Сбросить демо-данные
+                                </button>
+                                <button type="button" onclick="handleAdminLogout()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-charcoal/10 hover:bg-charcoal/20 text-charcoal font-semibold text-xs transition-all">
+                                    Выйти из админки
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST УВЕДОМЛЕНИЯ ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[80] max-w-xs sm:max-w-sm bg-cherry text-white px-5 py-3.5 rounded-2xl shadow-xl border border-malina-400/50 text-xs sm:text-sm font-medium transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <span id="toast-msg">Готово!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        /* =========================================================================
+           КОНФИГУРАЦИЯ SUPABASE
+           Если url и anonKey пустые — сайт работает в локальном демо-режиме (localStorage).
+           После ввода ключей автоматически включается облачная база Supabase.
+           ========================================================================= */
+        const SUPABASE_CONFIG = {
+            url: '',       // Вставить Project URL из Supabase (например: https://xxxx.supabase.co)
+            anonKey: '',   // Вставить anon public key из Supabase
+            bucket: 'portfolio-images',
+            demoPassword: 'malina2026'
+        };
+
+        const IS_SUPABASE = Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
+        const supabaseClient = IS_SUPABASE
+            ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
+            : null;
+
+        // ==================== СТАРТОВЫЕ ДАННЫЕ ПО УМОЛЧАНИЮ ====================
+        const DEFAULT_SETTINGS = {
+            id: 1,
+            phone: '8 901 820 00 38',
+            address: 'Саратов / Энгельс',
+            schedule: 'Ежедневно 09:00 – 21:00 по предварительной записи',
+            instagram: 'master_nastya_64',
+            vk: 'vk.com/malinastydiya',
+            hero_subtitle: 'Бережная обработка без пропилов и порезов, идеальный блик и стойкость от 4 недель. Саратов / Энгельс — уютная студия, где заботятся о каждой детали.'
+        };
+
+        const DEFAULT_SERVICES = [
+            { id: 'srv-1', name: 'Комбинированный маникюр (без покрытия)', category: 'Маникюр и покрытие', price: 800, duration: 45, description: 'Чистая обработка кутикулы, форма и уход маслом', sort_order: 1 },
+            { id: 'srv-2', name: 'Маникюр + выравнивание + гель-лак', category: 'Маникюр и покрытие', price: 1500, duration: 105, description: 'Идеальный блик и стойкое однотонное покрытие', sort_order: 2 },
+            { id: 'srv-3', name: 'Снятие чужого покрытия', category: 'Маникюр и покрытие', price: 300, duration: 20, description: 'Бережное аппаратное снятие', sort_order: 3 },
+            { id: 'srv-4', name: 'Укрепление ногтей гелем / полигелем', category: 'Наращивание и укрепление', price: 400, duration: 25, description: 'Для тонких и ослабленных ногтей', sort_order: 4 },
+            { id: 'srv-5', name: 'Наращивание ногтей + покрытие', category: 'Наращивание и укрепление', price: 2200, duration: 150, description: 'Моделирование длины и формы, маникюр и цвет', sort_order: 5 },
+            { id: 'srv-6', name: 'Коррекция наращенных ногтей', category: 'Наращивание и укрепление', price: 1800, duration: 120, description: 'Обновление архитектуры и новое покрытие', sort_order: 6 },
+            { id: 'srv-7', name: 'Ремонт / донаращивание 1 ногтя', category: 'Наращивание и укрепление', price: 150, duration: 15, description: 'Восстановление трещины или скола', sort_order: 7 },
+            { id: 'srv-8', name: 'Френч / лунный маникюр', category: 'Дизайн и дополнительно', price: 300, duration: 25, description: 'Классический или цветной френч на все ногти', sort_order: 8 },
+            { id: 'srv-9', name: 'Дизайн 1 ногтя (стемпинг, поталь, слайдер)', category: 'Дизайн и дополнительно', price: 100, duration: 10, description: 'Нежный акцент на выбранный ноготь', sort_order: 9 },
+            { id: 'srv-10', name: 'СПА-уход для рук', category: 'Дизайн и дополнительно', price: 250, duration: 15, description: 'Питательный крем-уход и лёгкий массаж', sort_order: 10 }
+        ];
+
+        const DEFAULT_PORTFOLIO = [
+            { id: 'p-1', title: 'Молочный нюд', category: 'Нюд', price: '1 500 ₽', image_url: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80' },
+            { id: 'p-2', title: 'Малиновый глянец', category: 'Дизайн', price: '1 600 ₽', image_url: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80' },
+            { id: 'p-3', title: 'Классический френч', category: 'Френч', price: '1 800 ₽', image_url: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=80' },
+            { id: 'p-4', title: 'Нежный перламутр', category: 'Нюд', price: '1 600 ₽', image_url: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80' },
+            { id: 'p-5', title: 'Ягодный акцент', category: 'Дизайн', price: '1 700 ₽', image_url: 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80' },
+            { id: 'p-6', title: 'Изящное наращивание', category: 'Наращивание', price: '2 200 ₽', image_url: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=800&q=80' },
+            { id: 'p-7', title: 'Цветной микро-френч', category: 'Френч', price: '1 800 ₽', image_url: 'https://images.unsplash.com/photo-1599206676335-193c82b13c9e?auto=format&fit=crop&w=800&q=80' },
+            { id: 'p-8', title: 'Наращивание миндаль', category: 'Наращивание', price: '2 300 ₽', image_url: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80&sat=-25' }
+        ];
+
+        // ==================== СОСТОЯНИЕ ПРИЛОЖЕНИЯ ====================
+        let siteSettings = { ...DEFAULT_SETTINGS };
+        let servicesData = [...DEFAULT_SERVICES];
+        let portfolioData = [...DEFAULT_PORTFOLIO];
+        let selectedServiceIds = new Set(['srv-2']);
+        let currentPortfolioCat = 'Все';
+        let filteredPortfolio = [];
+        let currentLightboxIdx = 0;
+        let isAdminLoggedIn = false;
+
+        // ==================== ЗАГРУЗКА ДАННЫХ (SUPABASE / LOCALSTORAGE) ====================
+        async function loadAllData() {
+            if (IS_SUPABASE) {
+                try {
+                    const [srvRes, portRes, setRes] = await Promise.all([
+                        supabaseClient.from('services').select('*').order('sort_order', { ascending: true }),
+                        supabaseClient.from('portfolio').select('*').order('created_at', { ascending: false }),
+                        supabaseClient.from('site_settings').select('*').eq('id', 1).maybeSingle()
+                    ]);
+                    if (srvRes.data && srvRes.data.length) servicesData = srvRes.data;
+                    if (portRes.data && portRes.data.length) portfolioData = portRes.data;
+                    if (setRes.data) siteSettings = { ...DEFAULT_SETTINGS, ...setRes.data };
+                } catch (err) {
+                    console.error('Ошибка загрузки из Supabase:', err);
+                    showToast('Не удалось загрузить данные из облака, показаны базовые.');
+                }
+            } else {
+                try {
+                    const savedSet = localStorage.getItem('malina_settings');
+                    const savedSrv = localStorage.getItem('malina_services');
+                    const savedPort = localStorage.getItem('malina_portfolio');
+                    if (savedSet) siteSettings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSet) };
+                    if (savedSrv) servicesData = JSON.parse(savedSrv);
+                    if (savedPort) portfolioData = JSON.parse(savedPort);
+                } catch (e) {
+                    console.warn('Ошибка чтения localStorage:', e);
+                }
+            }
+            applySettingsToUI();
+            renderPortfolio();
+            renderPriceList();
+            renderCalculator();
+        }
+
+        function saveDemoLocal() {
+            if (!IS_SUPABASE) {
+                localStorage.setItem('malina_settings', JSON.stringify(siteSettings));
+                localStorage.setItem('malina_services', JSON.stringify(servicesData));
+                localStorage.setItem('malina_portfolio', JSON.stringify(portfolioData));
+            }
+        }
+
+        // ==================== ПРИМЕНЕНИЕ НАСТРОЕК К ИНТЕРФЕЙСУ ====================
+        function getCleanPhoneDigits(phoneStr) {
+            let digits = (phoneStr || '').replace(/\D/g, '');
+            if (digits.length === 11 && digits.startsWith('8')) digits = '7' + digits.slice(1);
+            return digits || '79018200038';
+        }
+
+        function applySettingsToUI() {
+            const digits = getCleanPhoneDigits(siteSettings.phone);
+            const igClean = (siteSettings.instagram || '').replace(/^@/, '');
+            const vkClean = (siteSettings.vk || '').replace(/^https?:\/\//, '');
+
+            document.getElementById('hero-subtitle-display').textContent = siteSettings.hero_subtitle;
+            document.getElementById('hero-address-badge').textContent = siteSettings.address;
+            document.getElementById('hero-wa-btn').href = `https://wa.me/${digits}`;
+            document.getElementById('hero-tg-btn').href = `https://t.me/+${digits}`;
+
+            document.getElementById('footer-address').textContent = siteSettings.address;
+            document.getElementById('footer-schedule').textContent = siteSettings.schedule;
+            document.getElementById('footer-phone-link').textContent = siteSettings.phone;
+            document.getElementById('footer-phone-link').href = `tel:+${digits}`;
+            document.getElementById('footer-wa').href = `https://wa.me/${digits}`;
+            document.getElementById('footer-tg').href = `https://t.me/+${digits}`;
+            document.getElementById('footer-viber').href = `viber://chat?number=%2B${digits}`;
+            document.getElementById('footer-vk').href = `https://${vkClean}`;
+            document.getElementById('footer-vk-label').textContent = vkClean;
+            document.getElementById('footer-ig').href = `https://instagram.com/${igClean}`;
+            document.getElementById('footer-ig-label').textContent = `Instagram*: @${igClean}`;
+        }
+
+        // ==================== ПОРТФОЛИО И ЛАЙТБОКС ====================
+        function renderPortfolio() {
+            const grid = document.getElementById('portfolio-grid');
+            filteredPortfolio = currentPortfolioCat === 'Все'
+                ? portfolioData
+                : portfolioData.filter(item => item.category === currentPortfolioCat);
+
+            if (!filteredPortfolio.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-charcoal/50">В этой категории пока нет фото</div>`;
+                return;
+            }
+
+            grid.innerHTML = filteredPortfolio.map((item, idx) => `
+                <div onclick="openLightbox(${idx})" class="group cursor-pointer rounded-3xl overflow-hidden relative aspect-[4/5] bg-gradient-to-br from-malina-100 to-malina-200 shadow-card hover:shadow-soft transition-all duration-300">
+                    <img src="${item.image_url}" alt="${escapeHtml(item.title)}" loading="lazy"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://placehold.co/600x750/FFE0E8/C81D4E?text=Malina+Nails'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cherry/85 via-cherry/20 to-transparent opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-[10px] uppercase tracking-widest text-malina-200 font-semibold">${escapeHtml(item.category)}</span>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight mt-0.5">${escapeHtml(item.title)}</h3>
+                        <span class="text-xs text-white/90 font-medium mt-1">${escapeHtml(item.price || '')}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterPortfolio(cat) {
+            currentPortfolioCat = cat;
+            document.querySelectorAll('.port-tab').forEach(btn => {
+                const active = btn.dataset.cat === cat;
+                btn.className = active
+                    ? 'port-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-malina-500 text-white shadow-soft transition-all'
+                    : 'port-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal border border-malina-200 hover:bg-malina-50 transition-all';
+            });
+            renderPortfolio();
+        }
+
+        function openLightbox(idx) {
+            currentLightboxIdx = idx;
+            updateLightbox();
+            const lb = document.getElementById('lightbox');
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            const lb = document.getElementById('lightbox');
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        function navigateLightbox(dir) {
+            if (!filteredPortfolio.length) return;
+            currentLightboxIdx = (currentLightboxIdx + dir + filteredPortfolio.length) % filteredPortfolio.length;
+            updateLightbox();
+        }
+        function updateLightbox() {
+            const item = filteredPortfolio[currentLightboxIdx];
+            if (!item) return;
+            document.getElementById('lb-img').src = item.image_url;
+            document.getElementById('lb-cat').textContent = item.category;
+            document.getElementById('lb-title').textContent = item.title;
+            document.getElementById('lb-price').textContent = item.price ? `Ориентировочно: ${item.price}` : '';
+        }
+        function chooseDesignFromLightbox() {
+            const item = filteredPortfolio[currentLightboxIdx];
+            closeLightbox();
+            document.getElementById('book-comment').value = `Хочу дизайн как на фото: «${item.title}» (${item.category}).`;
+            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Дизайн «${item.title}» добавлен в заявку`);
+        }
+
+        // ==================== ПРАЙС-ЛИСТ И КАЛЬКУЛЯТОР ====================
+        function renderPriceList() {
+            const container = document.getElementById('price-list-container');
+            const categories = ['Маникюр и покрытие', 'Наращивание и укрепление', 'Дизайн и дополнительно'];
+
+            container.innerHTML = categories.map(cat => {
+                const items = servicesData.filter(s => s.category === cat);
+                return `
+                    <div class="bg-white rounded-3xl p-6 border border-malina-100 shadow-card flex flex-col">
+                        <h3 class="font-serif text-2xl font-bold text-cherry pb-3 mb-4 border-b border-malina-100">${cat}</h3>
+                        <div class="space-y-4 flex-1">
+                            ${items.length ? items.map(s => {
+                                const isSel = selectedServiceIds.has(String(s.id));
+                                return `
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div>
+                                            <p class="text-sm font-semibold text-charcoal leading-snug">${escapeHtml(s.name)}</p>
+                                            ${s.description ? `<p class="text-[11px] text-charcoal/55 mt-0.5">${escapeHtml(s.description)}</p>` : ''}
+                                            <span class="text-[11px] text-malina-500 font-medium">⏱ ~${s.duration} мин</span>
+                                        </div>
+                                        <div class="text-right shrink-0">
+                                            <p class="font-bold text-sm text-cherry">${Number(s.price).toLocaleString('ru-RU')} ₽</p>
+                                            <button type="button" onclick="toggleServiceFromPrice('${s.id}')" class="mt-1 px-3 py-1 rounded-full text-[11px] font-semibold transition-all ${isSel ? 'bg-malina-500 text-white' : 'bg-malina-50 text-malina-600 hover:bg-malina-100'}">
+                                                ${isSel ? '✓ Выбрано' : 'Выбрать'}
+                                            </button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('') : '<p class="text-xs text-charcoal/45">Услуги скоро появятся</p>'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleServiceFromPrice(id) {
+            toggleService(id);
+            showToast(selectedServiceIds.has(String(id)) ? 'Услуга добавлена в калькулятор' : 'Услуга убрана из калькулятора');
+        }
+
+        function toggleService(id) {
+            const key = String(id);
+            if (selectedServiceIds.has(key)) selectedServiceIds.delete(key);
+            else selectedServiceIds.add(key);
+            renderPriceList();
+            renderCalculator();
+        }
+
+        function formatDuration(mins) {
+            if (!mins) return '0 мин';
+            const h = Math.floor(mins / 60);
+            const m = mins % 60;
+            if (!h) return `${m} мин`;
+            if (!m) return `${h} ч`;
+            return `${h} ч ${m} мин`;
+        }
+
+        function renderCalculator() {
+            const listEl = document.getElementById('calculator-list');
+            listEl.innerHTML = servicesData.map(s => {
+                const checked = selectedServiceIds.has(String(s.id));
+                return `
+                    <div onclick="toggleService('${s.id}')" class="cursor-pointer flex items-center justify-between gap-4 p-4 rounded-2xl border transition-all ${checked ? 'bg-white border-malina-400 shadow-sm' : 'bg-white/70 border-malina-100 hover:border-malina-300'}">
+                        <div class="flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-md border flex items-center justify-center mt-0.5 shrink-0 ${checked ? 'bg-malina-500 border-malina-500 text-white' : 'border-malina-300 bg-white'}">
+                                ${checked ? '<span class="text-xs font-bold">✓</span>' : ''}
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm text-charcoal leading-snug">${escapeHtml(s.name)}</p>
+                                <span class="text-[11px] text-charcoal/55">${escapeHtml(s.category)} • ⏱ ~${s.duration} мин</span>
+                            </div>
+                        </div>
+                        <span class="font-bold text-sm sm:text-base text-malina-600 whitespace-nowrap">${Number(s.price).toLocaleString('ru-RU')} ₽</span>
+                    </div>
+                `;
+            }).join('');
+
+            const chosen = servicesData.filter(s => selectedServiceIds.has(String(s.id)));
+            const totalPrice = chosen.reduce((sum, s) => sum + Number(s.price), 0);
+            const totalMins = chosen.reduce((sum, s) => sum + Number(s.duration), 0);
+
+            document.getElementById('calc-total-price').textContent = `${totalPrice.toLocaleString('ru-RU')} ₽`;
+            document.getElementById('calc-total-time').textContent = formatDuration(totalMins);
+
+            const sumEl = document.getElementById('calc-selected-summary');
+            if (!chosen.length) {
+                sumEl.innerHTML = '<p class="italic text-charcoal/45">Выберите услуги слева или в прайс-листе</p>';
+            } else {
+                sumEl.innerHTML = chosen.map(s => `
+                    <div class="flex justify-between gap-2">
+                        <span class="truncate">• ${escapeHtml(s.name)}</span>
+                        <span class="font-semibold shrink-0">${Number(s.price).toLocaleString('ru-RU')} ₽</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function buildBookingMessage() {
+            const name = document.getElementById('book-name').value.trim();
+            const date = document.getElementById('book-date').value;
+            const time = document.getElementById('book-time').value;
+            const comment = document.getElementById('book-comment').value.trim();
+            const chosen = servicesData.filter(s => selectedServiceIds.has(String(s.id)));
+            const totalPrice = chosen.reduce((sum, s) => sum + Number(s.price), 0);
+            const totalMins = chosen.reduce((sum, s) => sum + Number(s.duration), 0);
+
+            let msg = `Здравствуйте, Настя! Хочу записаться в студию «Малина».\n`;
+            if (name) msg += `👤 Имя: ${name}\n`;
+            if (chosen.length) {
+                msg += `💅 Услуги:\n${chosen.map(s => `— ${s.name} (${s.price} ₽)`).join('\n')}\n`;
+                msg += `💰 Итого: ${totalPrice.toLocaleString('ru-RU')} ₽ (~${formatDuration(totalMins)})\n`;
+            }
+            if (date) msg += `📅 Дата: ${date}\n`;
+            if (time) msg += `⏰ Время: ${time}\n`;
+            if (comment) msg += `💬 Комментарий: ${comment}`;
+            return msg;
+        }
+
+        function sendBooking(messenger) {
+            const name = document.getElementById('book-name').value.trim();
+            if (!name) {
+                showToast('Пожалуйста, укажите ваше имя');
+                document.getElementById('book-name').focus();
+                return;
+            }
+            const digits = getCleanPhoneDigits(siteSettings.phone);
+            const encoded = encodeURIComponent(buildBookingMessage());
+            const url = messenger === 'whatsapp'
+                ? `https://wa.me/${digits}?text=${encoded}`
+                : `https://t.me/+${digits}?text=${encoded}`;
+            window.open(url, '_blank', 'noopener');
+        }
+
+        function copyBookingText() {
+            const text = buildBookingMessage();
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Текст заявки скопирован! Вставьте его в Viber или VK');
+            } catch (e) {
+                showToast('Не удалось скопировать текст');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // ==================== АДМИН-ПАНЕЛЬ: ВХОД И НАВИГАЦИЯ ====================
+        async function openAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            const badge = document.getElementById('admin-mode-badge');
+            const emailGroup = document.getElementById('admin-email-group');
+            const loginDesc = document.getElementById('admin-login-desc');
+            const resetBtn = document.getElementById('btn-reset-demo');
+
+            if (IS_SUPABASE) {
+                badge.className = 'mt-1 inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40';
+                badge.textContent = '● Облако Supabase подключено';
+                emailGroup.classList.remove('hidden');
+                document.getElementById('admin-email-input').required = true;
+                loginDesc.textContent = 'Войдите с помощью Email и пароля администратора Supabase.';
+                resetBtn.classList.add('hidden');
+
+                const { data } = await supabaseClient.auth.getSession();
+                isAdminLoggedIn = Boolean(data && data.session);
+            } else {
+                badge.className = 'mt-1 inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/40';
+                badge.textContent = '● Локальный демо-режим (изменения видны только на этом устройстве)';
+                emailGroup.classList.add('hidden');
+                document.getElementById('admin-email-input').required = false;
+                loginDesc.innerHTML = `Локальный демо-режим. Пароль для входа: <strong class="text-malina-600">${SUPABASE_CONFIG.demoPassword}</strong>`;
+                resetBtn.classList.remove('hidden');
+            }
+
+            updateAdminView();
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+            if (window.location.hash === '#admin') {
+                history.replaceState(null, '', window.location.pathname);
+            }
+        }
+
+        function updateAdminView() {
+            document.getElementById('admin-login-view').classList.toggle('hidden', isAdminLoggedIn);
+            document.getElementById('admin-dashboard-view').classList.toggle('hidden', !isAdminLoggedIn);
+            if (isAdminLoggedIn) {
+                renderAdminPortfolio();
+                renderAdminServices();
+                fillAdminSettingsForm();
+            }
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById('admin-pass-input').value;
+            const btn = document.getElementById('admin-login-btn');
+
+            if (IS_SUPABASE) {
+                const email = document.getElementById('admin-email-input').value.trim();
+                btn.disabled = true;
+                btn.textContent = 'Вход...';
+                const { error } = await supabaseClient.auth.signInWithPassword({ email, password: pass });
+                btn.disabled = false;
+                btn.textContent = 'Войти';
+                if (error) {
+                    showToast('Ошибка входа: ' + error.message);
+                    return;
+                }
+                isAdminLoggedIn = true;
+                showToast('Успешный вход в Supabase!');
+                updateAdminView();
+            } else {
+                if (pass === SUPABASE_CONFIG.demoPassword) {
+                    isAdminLoggedIn = true;
+                    showToast('Добро пожаловать в панель мастера!');
+                    updateAdminView();
+                } else {
+                    showToast('Неверный пароль (демо-пароль: ' + SUPABASE_CONFIG.demoPassword + ')');
+                }
+            }
+        }
+
+        async function handleAdminLogout() {
+            if (IS_SUPABASE) await supabaseClient.auth.signOut();
+            isAdminLoggedIn = false;
+            document.getElementById('admin-pass-input').value = '';
+            updateAdminView();
+            showToast('Вы вышли из админ-панели');
+        }
+
+        function switchAdminTab(tab) {
+            ['portfolio', 'services', 'settings'].forEach(t => {
+                document.getElementById(`atab-${t}`).classList.toggle('hidden', t !== tab);
+            });
+            document.querySelectorAll('.atab-btn').forEach(btn => {
+                const active = btn.dataset.atab === tab;
+                btn.className = active
+                    ? 'atab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-malina-500 text-white transition-all'
+                    : 'atab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-blush text-charcoal hover:bg-malina-100 transition-all';
+            });
+        }
+
+        // ==================== СЖАТИЕ ИЗОБРАЖЕНИЙ ЧЕРЕЗ CANVAS ====================
+        function compressImage(file, maxWidth = 1200, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        canvas.toBlob(blob => resolve({ blob, dataUrl }), 'image/jpeg', quality);
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // ==================== АДМИН: УПРАВЛЕНИЕ ПОРТФОЛИО ====================
+        function renderAdminPortfolio() {
+            const container = document.getElementById('admin-portfolio-list');
+            container.innerHTML = portfolioData.map(item => `
+                <div class="bg-white p-3.5 rounded-2xl border border-malina-100 flex flex-col sm:flex-row gap-3.5 items-start sm:items-center">
+                    <img src="${item.image_url}" alt="" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-malina-100">
+                    <div class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-2 w-full">
+                        <input type="text" id="edit-p-title-${item.id}" value="${escapeHtml(item.title)}" class="px-3 py-2 rounded-lg bg-blush border border-malina-200 text-xs font-medium">
+                        <select id="edit-p-cat-${item.id}" class="px-3 py-2 rounded-lg bg-blush border border-malina-200 text-xs font-medium">
+                            ${['Нюд', 'Френч', 'Дизайн', 'Наращивание'].map(c => `<option value="${c}" ${item.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                        </select>
+                        <input type="text" id="edit-p-price-${item.id}" value="${escapeHtml(item.price || '')}" class="px-3 py-2 rounded-lg bg-blush border border-malina-200 text-xs font-medium">
+                    </div>
+                    <div class="flex gap-2 w-full sm:w-auto">
+                        <button type="button" onclick="updatePortfolioWork('${item.id}')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold">Сохранить</button>
+                        <button type="button" onclick="deletePortfolioWork('${item.id}')" class="px-3 py-2 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-semibold">Удалить</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function addPortfolioWork(e) {
+            e.preventDefault();
+            const fileInput = document.getElementById('new-work-file');
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            const title = document.getElementById('new-work-title').value.trim();
+            const category = document.getElementById('new-work-cat').value;
+            const price = document.getElementById('new-work-price').value.trim();
+            const btn = document.getElementById('btn-add-work');
+
+            btn.disabled = true;
+            btn.textContent = 'Сжимаем и загружаем...';
+
+            try {
+                const { blob, dataUrl } = await compressImage(file, 1200, 0.82);
+
+                if (IS_SUPABASE) {
+                    const fileName = `work-${Date.now()}.jpg`;
+                    const { error: upErr } = await supabaseClient.storage
+                        .from(SUPABASE_CONFIG.bucket)
+                        .upload(fileName, blob, { contentType: 'image/jpeg' });
+                    if (upErr) throw upErr;
+
+                    const { data: pub } = supabaseClient.storage
+                        .from(SUPABASE_CONFIG.bucket)
+                        .getPublicUrl(fileName);
+
+                    const { data: inserted, error: dbErr } = await supabaseClient
+                        .from('portfolio')
+                        .insert([{ title, category, price, image_url: pub.publicUrl }])
+                        .select()
+                        .single();
+                    if (dbErr) throw dbErr;
+
+                    portfolioData.unshift(inserted);
+                } else {
+                    portfolioData.unshift({
+                        id: 'p-' + Date.now(),
+                        title,
+                        category,
+                        price,
+                        image_url: dataUrl
+                    });
+                    saveDemoLocal();
+                }
+
+                e.target.reset();
+                renderPortfolio();
+                renderAdminPortfolio();
+                showToast('Фото работы успешно добавлено!');
+            } catch (err) {
+                console.error(err);
+                showToast('Ошибка загрузки: ' + (err.message || 'проверьте настройки'));
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '+ Загрузить и добавить работу';
+            }
+        }
+
+        async function updatePortfolioWork(id) {
+            const title = document.getElementById(`edit-p-title-${id}`).value.trim();
+            const category = document.getElementById(`edit-p-cat-${id}`).value;
+            const price = document.getElementById(`edit-p-price-${id}`).value.trim();
+
+            if (IS_SUPABASE) {
+                const { error } = await supabaseClient.from('portfolio').update({ title, category, price }).eq('id', id);
+                if (error) return showToast('Ошибка сохранения: ' + error.message);
+            }
+            const item = portfolioData.find(p => String(p.id) === String(id));
+            if (item) {
+                item.title = title;
+                item.category = category;
+                item.price = price;
+            }
+            saveDemoLocal();
+            renderPortfolio();
+            showToast('Изменения сохранены');
+        }
+
+        async function deletePortfolioWork(id) {
+            if (IS_SUPABASE) {
+                const { error } = await supabaseClient.from('portfolio').delete().eq('id', id);
+                if (error) return showToast('Ошибка удаления: ' + error.message);
+            }
+            portfolioData = portfolioData.filter(p => String(p.id) !== String(id));
+            saveDemoLocal();
+            renderPortfolio();
+            renderAdminPortfolio();
+            showToast('Работа удалена');
+        }
+
+        // ==================== АДМИН: УПРАВЛЕНИЕ ПРАЙСОМ ====================
+        function renderAdminServices() {
+            const container = document.getElementById('admin-services-list');
+            container.innerHTML = servicesData.map(s => `
+                <div class="bg-white p-3.5 rounded-2xl border border-malina-100 space-y-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                        <input type="text" id="edit-s-name-${s.id}" value="${escapeHtml(s.name)}" class="sm:col-span-5 px-3 py-2 rounded-lg bg-blush border border-malina-200 text-xs font-semibold">
+                        <select id="edit-s-cat-${s.id}" class="sm:col-span-3 px-2.5 py-2 rounded-lg bg-blush border border-malina-200 text-xs">
+                            ${['Маникюр и покрытие', 'Наращивание и укрепление', 'Дизайн и дополнительно'].map(c => `<option value="${c}" ${s.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                        </select>
+                        <input type="number" id="edit-s-price-${s.id}" value="${s.price}" placeholder="₽" class="sm:col-span-2 px-3 py-2 rounded-lg bg-blush border border-malina-200 text-xs font-bold">
+                        <input type="number" id="edit-s-dur-${s.id}" value="${s.duration}" placeholder="мин" class="sm:col-span-2 px-3 py-2 rounded-lg bg-blush border border-malina-200 text-xs">
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2 items-center">
+                        <input type="text" id="edit-s-desc-${s.id}" value="${escapeHtml(s.description || '')}" placeholder="Описание..." class="w-full sm:flex-1 px-3 py-1.5 rounded-lg bg-blush/60 border border-malina-100 text-xs">
+                        <div class="flex gap-2 w-full sm:w-auto">
+                            <button type="button" onclick="updateService('${s.id}')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold">Сохранить</button>
+                            <button type="button" onclick="deleteService('${s.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-semibold">Удалить</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function addNewService(e) {
+            e.preventDefault();
+            const payload = {
+                name: document.getElementById('new-srv-name').value.trim(),
+                category: document.getElementById('new-srv-cat').value,
+                price: Number(document.getElementById('new-srv-price').value),
+                duration: Number(document.getElementById('new-srv-dur').value),
+                description: document.getElementById('new-srv-desc').value.trim(),
+                sort_order: servicesData.length + 1
+            };
+
+            if (IS_SUPABASE) {
+                const { data, error } = await supabaseClient.from('services').insert([payload]).select().single();
+                if (error) return showToast('Ошибка добавления: ' + error.message);
+                servicesData.push(data);
+            } else {
+                servicesData.push({ id: 'srv-' + Date.now(), ...payload });
+                saveDemoLocal();
+            }
+
+            e.target.reset();
+            renderPriceList();
+            renderCalculator();
+            renderAdminServices();
+            showToast('Услуга добавлена в прайс и калькулятор!');
+        }
+
+        async function updateService(id) {
+            const updated = {
+                name: document.getElementById(`edit-s-name-${id}`).value.trim(),
+                category: document.getElementById(`edit-s-cat-${id}`).value,
+                price: Number(document.getElementById(`edit-s-price-${id}`).value),
+                duration: Number(document.getElementById(`edit-s-dur-${id}`).value),
+                description: document.getElementById(`edit-s-desc-${id}`).value.trim()
+            };
+
+            if (IS_SUPABASE) {
+                const { error } = await supabaseClient.from('services').update(updated).eq('id', id);
+                if (error) return showToast('Ошибка сохранения: ' + error.message);
+            }
+            const item = servicesData.find(s => String(s.id) === String(id));
+            if (item) Object.assign(item, updated);
+            saveDemoLocal();
+            renderPriceList();
+            renderCalculator();
+            showToast('Услуга обновлена');
+        }
+
+        async function deleteService(id) {
+            if (IS_SUPABASE) {
+                const { error } = await supabaseClient.from('services').delete().eq('id', id);
+                if (error) return showToast('Ошибка удаления: ' + error.message);
+            }
+            servicesData = servicesData.filter(s => String(s.id) !== String(id));
+            selectedServiceIds.delete(String(id));
+            saveDemoLocal();
+            renderPriceList();
+            renderCalculator();
+            renderAdminServices();
+            showToast('Услуга удалена');
+        }
+
+        // ==================== АДМИН: НАСТРОЙКИ СТУДИИ ====================
+        function fillAdminSettingsForm() {
+            document.getElementById('set-phone').value = siteSettings.phone || '';
+            document.getElementById('set-address').value = siteSettings.address || '';
+            document.getElementById('set-schedule').value = siteSettings.schedule || '';
+            document.getElementById('set-instagram').value = siteSettings.instagram || '';
+            document.getElementById('set-vk').value = siteSettings.vk || '';
+            document.getElementById('set-hero-subtitle').value = siteSettings.hero_subtitle || '';
+        }
+
+        async function saveSiteSettings(e) {
+            e.preventDefault();
+            const updated = {
+                id: 1,
+                phone: document.getElementById('set-phone').value.trim(),
+                address: document.getElementById('set-address').value.trim(),
+                schedule: document.getElementById('set-schedule').value.trim(),
+                instagram: document.getElementById('set-instagram').value.trim(),
+                vk: document.getElementById('set-vk').value.trim(),
+                hero_subtitle: document.getElementById('set-hero-subtitle').value.trim()
+            };
+
+            if (IS_SUPABASE) {
+                const { error } = await supabaseClient.from('site_settings').upsert(updated);
+                if (error) return showToast('Ошибка сохранения: ' + error.message);
+            }
+            siteSettings = { ...updated };
+            saveDemoLocal();
+            applySettingsToUI();
+            showToast('Настройки студии сохранены!');
+        }
+
+        function resetDemoData() {
+            localStorage.removeItem('malina_settings');
+            localStorage.removeItem('malina_services');
+            localStorage.removeItem('malina_portfolio');
+            siteSettings = { ...DEFAULT_SETTINGS };
+            servicesData = [...DEFAULT_SERVICES];
+            portfolioData = [...DEFAULT_PORTFOLIO];
+            applySettingsToUI();
+            renderPortfolio();
+            renderPriceList();
+            renderCalculator();
+            renderAdminPortfolio();
+            renderAdminServices();
+            fillAdminSettingsForm();
+            showToast('Демо-данные сброшены к исходным');
+        }
+
+        // ==================== УТИЛИТЫ И UI ====================
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        }
+
+        let toastTimer;
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = text;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3200);
+        }
+
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            const open = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !open);
+            document.getElementById('burger-icon').classList.toggle('hidden', open);
+            document.getElementById('close-icon').classList.toggle('hidden', !open);
+        });
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            document.getElementById('burger-icon').classList.remove('hidden');
+            document.getElementById('close-icon').classList.add('hidden');
+        }));
+
+        // Анимация появления
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Инициализация
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        loadAllData();
+        if (window.location.hash === '#admin') openAdminModal();
+        window.addEventListener('hashchange', () => {
+            if (window.location.hash === '#admin') openAdminModal();
+        });
+    </script>
+</body>
+</html>
